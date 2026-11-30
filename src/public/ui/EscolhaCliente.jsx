@@ -64,8 +64,10 @@ export default function EscolhaCliente({ whatsapp, onFechar }) {
 
         {passo === 'escolha' && (
           <div className="flex flex-col gap-2.5">
-            <Opcao Icone={UserPlus} titulo="Visitante / 1.ª vez" texto="Ainda não tenho cadastro na barbearia." onClick={() => comoVisitante()} />
-            <Opcao Icone={UserCheck} titulo="Tenho cadastro" texto="Já sou cliente e o barbeiro registou o meu número." onClick={() => setPasso('telefone')} />
+            {/* 2026-11-30 (Gabriel): muitos clientes clicavam sem ler. A maioria é habitual,
+                por isso "Já tenho cadastro" vem primeiro e em destaque (dourado, letras pretas). */}
+            <Opcao Icone={UserCheck} titulo="Já tenho cadastro" texto="O barbeiro já registou o meu número" onClick={() => setPasso('telefone')} destaque />
+            <Opcao Icone={UserPlus} titulo="Primeira vez / visitante" texto="Ainda não tenho cadastro" onClick={() => comoVisitante()} />
           </div>
         )}
 
@@ -112,21 +114,28 @@ export default function EscolhaCliente({ whatsapp, onFechar }) {
   )
 }
 
-function Opcao({ Icone, titulo, texto, onClick }) {
+function Opcao({ Icone, titulo, texto, onClick, destaque = false }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      className="flex w-full items-center gap-4 rounded-xl border border-line bg-black/40 px-4 py-4 text-left transition-colors hover:border-line-gold"
+      className={`flex w-full items-center gap-4 rounded-xl border px-4 py-4 text-left transition-colors ${
+        // Dourado um pouco mais escuro que o do tema (#e3b955), pedido do Gabriel a 2026-11-30
+        destaque ? 'border-[#d4a845] bg-[#d4a845] text-on-gold hover:bg-[#c99d3d]' : 'border-line bg-black/40 hover:border-line-gold'
+      }`}
     >
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-line-gold text-gold">
+      <span
+        className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border ${
+          destaque ? 'border-on-gold/30 text-on-gold' : 'border-line-gold text-gold'
+        }`}
+      >
         <Icone size={18} strokeWidth={1.8} aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
         <span className="block text-[16px] font-semibold">{titulo}</span>
-        <span className="mt-0.5 block text-[13px] text-muted">{texto}</span>
+        <span className={`mt-0.5 block text-[13px] ${destaque ? 'text-on-gold/75' : 'text-muted'}`}>{texto}</span>
       </span>
-      <ChevronRight size={18} strokeWidth={1.8} className="text-muted-2" aria-hidden />
+      <ChevronRight size={18} strokeWidth={1.8} className={destaque ? 'text-on-gold/70' : 'text-muted-2'} aria-hidden />
     </button>
   )
 }

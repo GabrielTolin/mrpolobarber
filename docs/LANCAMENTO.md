@@ -166,7 +166,7 @@ Os números estrangeiros já eram aceites (com `+` ou `00`), mas a caixa "+351" 
 
 ---
 
-## 8.6 — Verificação final ✅ *(2026-11-25, só leitura)* · 🔶 cópia noturna escrita, falta configurar
+## 8.6 — Verificação final ✅ *(2026-11-25)* · cópia noturna a funcionar
 
 | Verificação | Resultado |
 |---|---|
@@ -183,7 +183,12 @@ Os números estrangeiros já eram aceites (com `+` ou `00`), mas a caixa "+351" 
 | **Cópias de segurança** | ⚠️ **Não há.** O plano gratuito não guarda cópias diárias (`backups: []`, PITR desligado). Feita uma **cópia manual** a 2026-11-25: as 17 tabelas em JSON, em `Desktop\mrpolobarber-backups\2026-11-25_copia-completa\`, fora do repositório e **com dados pessoais** |
 
 **Recomendações:**
-1. **Cópias de segurança: decidida a opção B, cópia noturna grátis** (2026-11-25). Ficheiro `.github/workflows/copia-noturna.yml`: cópia completa às 02:30 UTC, cifrada com AES-256 (o repositório é público), *artifact* guardado 30 dias. Configurar, testar e restaurar: [OPERACAO.md](OPERACAO.md) §5. **Falta:** o Gabriel criar os 2 segredos no GitHub e correr o 1.º teste. Opções que estavam em cima da mesa:
+1. **Cópias de segurança: decidida a opção B, cópia noturna grátis** (2026-11-25). Ficheiro `.github/workflows/copia-noturna.yml`: cópia completa às 02:30 UTC, cifrada com AES-256 (o repositório é público), *artifact* guardado 30 dias. Configurar, testar e restaurar: [OPERACAO.md](OPERACAO.md) §5. ✅ **1.º teste a 2026-11-25:**
+   - a 1.ª tentativa parou na verificação, porque a palavra-passe da cifra tinha menos de 16 caracteres; o Gabriel trocou-a;
+   - na 2.ª, os 7 passos ficaram verdes, incluindo a confirmação de que a cópia tem `appointments` e `clients`;
+   - ficou o *artifact* `mrpolobarber-2026-11-25` (41 KB cifrado), que expira a 2026-12-25.
+
+   **Recomendado:** um teste de restauro (descarregar e decifrar com `gpg -d`, ver [OPERACAO.md](OPERACAO.md) §5), para confirmar que a palavra-passe guardada abre a cópia. Opções que estavam em cima da mesa:
    - **A.** Plano Pro da Supabase: cópias diárias guardadas 7 dias, sem trabalho.
    - **B.** Cópia automática grátis todas as noites, por um GitHub Action, para um repositório privado. O Gabriel põe a ligação à base de dados como segredo no GitHub.
    - **C.** Cópia manual semanal.
